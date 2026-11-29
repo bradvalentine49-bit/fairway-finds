@@ -1,0 +1,67 @@
+name: Write articles
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # every day at 02:17 UTC (06:17 UAE)
+  workflow_dispatch: {}     # "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: write-articles
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    env:
+      AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}   # set repo variable to "true" to skip review
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Use drafts branch (review mode)
+        if: env.AUTO_PUBLISH != 'true'
+        run: |
+          git config user.name "content-bot"
+          git config user.email "content-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin drafts >/dev/null; then
+            git checkout -B drafts origin/drafts
+            git merge --no-edit origin/main
+          else
+            git checkout -b drafts
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Generate articles
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python bot/generate.py
+
+      - name: Save and publish (or open review PR)
+        run: |
+          git config user.name "content-bot"
+          git config user.email "content-bot@users.noreply.github.com"
+          git add -A content keywords.csv
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "New articles $(date -u +%F)"
+          if [ "$AUTO_PUBLISH" = "true" ]; then
+            git push origin HEAD:main
+          else
+            git push origin drafts
+            open=$(gh pr list --head drafts --state open --json number --jq 'length')
+            if [ "$open" = "0" ]; then
+              gh pr create --base main --head drafts \
+                --title "Article drafts to review" \
+                --body "New articles from the content bot. Read them, edit anything that's wrong, then merge to publish. New drafts keep getting added here until you merge."
+            fi
+          fi
