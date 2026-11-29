@@ -18,7 +18,7 @@ IMG_DIR = ROOT / "static" / "images"
 API = "https://api.openverse.org/v1/images/"
 UA = "FairwayFindsBot/1.0 (+https://github.com/bradvalentine49-bit/fairway-finds)"
 LICENSES = "cc0,pdm,by,by-sa"
-MAX_WIDTH = 1600
+MAX_WIDTH = 1280
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 
 
@@ -34,6 +34,8 @@ def license_label(lic: str, version: str) -> str:
         return "CC0"
     if lic == "pdm":
         return "Public Domain"
+    if lic == "pexels":
+        return "Pexels License"
     return f"CC {lic.upper()} {version or ''}".strip()
 
 
@@ -58,6 +60,20 @@ def search(query: str):
     return data.get("results", [])
 
 
+BAD_WORDS = ("footpath", "path", "geograph", "bridleway", "road", "sign", "map", "logo",
+             "plan", "aerial", "house", "street", "church", "farm")
+
+
+def _is_golfy(r) -> bool:
+    title = (r.get("title") or "").lower()
+    tags = " ".join((t.get("name") or "").lower() for t in (r.get("tags") or []) if isinstance(t, dict))
+    if "golf" not in title:
+        return False                      # must be explicitly a golf photo
+    if any(w in title for w in BAD_WORDS):
+        return False
+    return "golf" in title or "golf" in tags
+
+
 def _acceptable(r, used_ids):
     w, h = r.get("width") or 0, r.get("height") or 0
     return (
@@ -66,7 +82,35 @@ def _acceptable(r, used_ids):
         and w >= 1000 and h > 0 and w / h >= 1.2          # wide, good resolution
         and (r.get("filetype") or "jpg").lower() in ("jpg", "jpeg", "png", "")
         and r.get("url")
+        and (DRY_RUN or r.get("_pexels") or _is_golfy(r))
     )
+
+
+# ---- Pexels (preferred when PEXELS_API_KEY is set: professional stock photos,
+# free for commercial use under the Pexels licence; we still credit the photographer)
+PEXELS_KEY = os.environ.get("PEXELS_API_KEY", "").strip()
+
+
+def search_pexels(query: str):
+    params = urllib.parse.urlencode({"query": query, "orientation": "landscape", "per_page": 15})
+    req = urllib.request.Request(f"https://api.pexels.com/v1/search?{params}",
+                                 headers={"Authorization": PEXELS_KEY, "User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read())
+    out = []
+    for p in data.get("photos", []):
+        out.append({
+            "_pexels": True,
+            "id": f"pexels-{p['id']}",
+            "title": p.get("alt") or query,
+            "url": (p.get("src") or {}).get("large2x") or (p.get("src") or {}).get("original"),
+            "width": p.get("width"), "height": p.get("height"),
+            "license": "pexels", "license_version": "",
+            "license_url": "https://www.pexels.com/license/",
+            "creator": p.get("photographer"), "creator_url": p.get("photographer_url"),
+            "foreign_landing_url": p.get("url"), "mature": False, "filetype": "jpg",
+        })
+    return out
 
 
 def _save(r, filename: str):
@@ -81,7 +125,7 @@ def _save(r, filename: str):
     if im.width > MAX_WIDTH:
         im = im.resize((MAX_WIDTH, round(im.height * MAX_WIDTH / im.width)), Image.LANCZOS)
     path = IMG_DIR / filename
-    im.save(path, "JPEG", quality=82, optimize=True, progressive=True)
+    im.save(path, "JPEG", quality=78, optimize=True, progressive=True)
     return im.width, im.height
 
 
@@ -92,7 +136,13 @@ def find_images(queries, slug: str, used_ids: set, wanted: int = 2):
         if len(found) >= wanted:
             break
         try:
-            results = search(q)
+            results = []
+            if PEXELS_KEY and not DRY_RUN:
+                try:
+                    results = search_pexels(q if "golf" in q.lower() else f"golf {q}")
+                except Exception as e:
+                    print(f"Pexels search failed for '{q}': {e}")
+            results = results + search(q)
         except Exception as e:
             print(f"Image search failed for '{q}': {e}")
             continue
