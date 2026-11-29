@@ -14,6 +14,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from images import find_images  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
 KW_FILE = ROOT / "keywords.csv"
@@ -61,6 +64,7 @@ def _fake_response(prompt: str) -> str:
     return (
         "TITLE: Sample Article Title\n"
         "DESCRIPTION: A dry-run article used to test the pipeline.\n"
+        "IMAGE_QUERIES: golf course fairway | golf ball on green\n"
         "---\n"
         "Intro paragraph.\n\n## Section one\n\n"
         f"Try the [{p['name']}](aff:{p['slug']}). Unknown [thing](aff:not-real).\n\n"
@@ -124,31 +128,125 @@ Rules:
 Output format, exactly:
 TITLE: <compelling title under 65 characters that contains the keyword>
 DESCRIPTION: <meta description, 140-155 characters>
+IMAGE_QUERIES: <3 short stock-photo searches separated by " | ", describing generic golf scenes or equipment that suit this article, e.g. "golf course fairway | golf ball on green | golf bag on cart". No brand names, no named people.>
 ---
 <markdown body>"""
+
+
+EDITOR_PROMPT = """You are the senior editor of a respected golf publication. Professionally edit the
+draft article below before publication. Target keyword: "{keyword}".
+
+Edit for:
+- Clarity and flow: tighten wordy sentences, vary sentence length, use active voice, and make
+  every paragraph earn its place. Keep paragraphs short (2-4 sentences) and headings descriptive.
+- Professional tone: friendly and expert, never salesy. Cut filler and cliches ("in today's world",
+  "game-changer", "elevate your game", "look no further", "whether you're a beginner or a pro").
+- Accuracy and honesty: remove or soften anything that sounds like invented statistics, studies,
+  prices, quotes, reviews, or personal hands-on testing. Keep honest caveats and who a product is NOT for.
+- Correct golf terminology, consistent US English spelling, consistent number formatting
+  (numerals for yardages, e.g. "150 yards").
+- Reader value: make sure the first paragraph answers the search question directly, comparisons use a
+  markdown table where helpful, and the article ends with a "## FAQ" section of 3-5 questions.
+- SEO: the keyword appears naturally in the title, first paragraph and at least one heading. No stuffing.
+
+Hard rules: keep every affiliate link exactly in the form [Product name](aff:SLUG) and do not add any
+other links. Do not add the title as a heading. Keep the length between {min_words} and {max_words} words.
+
+Return the edited article in exactly this format and nothing else:
+TITLE: <title under 65 characters>
+DESCRIPTION: <meta description, 140-155 characters>
+IMAGE_QUERIES: <keep or improve the 3 photo searches, separated by " | ">
+---
+<edited markdown body>
+
+DRAFT:
+TITLE: {title}
+DESCRIPTION: {desc}
+IMAGE_QUERIES: {queries}
+---
+{body}"""
 
 
 def parse_article(raw: str):
     title = re.search(r"^TITLE:\s*(.+)$", raw, re.M)
     desc = re.search(r"^DESCRIPTION:\s*(.+)$", raw, re.M)
+    queries = re.search(r"^IMAGE_QUERIES:\s*(.+)$", raw, re.M)
     parts = raw.split("\n---\n", 1)
     if not (title and desc and len(parts) == 2):
         raise ValueError("Model response was not in the expected format")
-    return title.group(1).strip(), desc.group(1).strip(), parts[1].strip()
+    q = [s.strip() for s in queries.group(1).split("|")] if queries else []
+    return title.group(1).strip(), desc.group(1).strip(), q, parts[1].strip()
+
+
+def edit_article(keyword, title, desc, queries, body):
+    """Second pass: a professional edit. Falls back to the draft if the edit is malformed."""
+    prompt = EDITOR_PROMPT.format(
+        keyword=keyword, title=title, desc=desc, queries=" | ".join(queries), body=body,
+        min_words=CFG["min_words"], max_words=CFG["max_words"],
+    )
+    try:
+        e_title, e_desc, e_queries, e_body = parse_article(ask_claude(prompt, 6000))
+    except Exception as e:
+        print(f"Edit pass failed, keeping draft: {e}")
+        return title, desc, queries, body
+    # Safety: the edit must keep the affiliate links and not shrink drastically.
+    if set(re.findall(r"\(aff:([a-z0-9-]+)\)", body)) - set(re.findall(r"\(aff:([a-z0-9-]+)\)", e_body)):
+        print("Edit dropped affiliate links, keeping draft")
+        return title, desc, queries, body
+    if len(e_body.split()) < 0.6 * len(body.split()):
+        print("Edit shortened the article too much, keeping draft")
+        return title, desc, queries, body
+    return e_title, e_desc, e_queries or queries, e_body
+
+
+def used_image_ids() -> set:
+    ids = set()
+    for f in POSTS.glob("*.md"):
+        meta = read_front(f)[0]
+        for img in (meta or {}).get("images") or []:
+            ids.add(img.get("id"))
+    return ids
+
+
+def read_front(path: pathlib.Path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        return None, text
+    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+
+
+def write_front(path: pathlib.Path, meta: dict, body: str):
+    front = yaml.safe_dump(meta, sort_keys=False, allow_unicode=True)
+    path.write_text(f"---\n{front}---\n\n{body.strip()}\n", encoding="utf-8")
 
 
 def write_article(keyword: str) -> pathlib.Path:
-    title, desc, body = parse_article(ask_claude(article_prompt(keyword)))
+    title, desc, queries, body = parse_article(ask_claude(article_prompt(keyword)))
+    title, desc, queries, body = edit_article(keyword, title, desc, queries, body)
     today = dt.date.today().isoformat()
     slug = slugify(keyword)
     path = POSTS / f"{today}-{slug}.md"
-    front = yaml.safe_dump(
-        {"title": title, "description": desc, "date": today, "keyword": keyword, "slug": slug},
-        sort_keys=False,
-        allow_unicode=True,
-    )
-    path.write_text(f"---\n{front}---\n\n{body}\n", encoding="utf-8")
+    meta = {"title": title, "description": desc, "date": today, "keyword": keyword,
+            "slug": slug, "image_queries": queries}
+    meta["images"] = find_images(queries + [keyword], slug, used_image_ids())
+    write_front(path, meta, body)
     return path
+
+
+def backfill_images():
+    """Give older articles (written before images existed) their photos."""
+    used = used_image_ids()
+    for f in sorted(POSTS.glob("*.md")):
+        meta, body = read_front(f)
+        if meta is None or meta.get("images"):
+            continue
+        queries = meta.get("image_queries") or [meta.get("keyword", "")]
+        imgs = find_images(queries + ["golf course"], meta.get("slug") or f.stem, used)
+        if imgs:
+            meta["images"] = imgs
+            write_front(f, meta, body)
+            print(f"Added {len(imgs)} image(s) to {f.name}")
 
 
 def main():
@@ -175,6 +273,7 @@ def main():
     save_keywords(rows)
     if written == 0:
         print("No articles written.")
+    backfill_images()
 
 
 if __name__ == "__main__":

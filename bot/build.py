@@ -51,8 +51,39 @@ def render_body(md_text: str) -> str:
     return re.sub(r'<a href="aff:([a-z0-9-]+)">(.*?)</a>', swap, out, flags=re.S)
 
 
-def page(title, desc, content, canonical):
+def credit_html(img) -> str:
+    title = E(img.get("title") or "Photo")
+    if img.get("source_url"):
+        title = f'<a href="{E(img["source_url"])}" rel="nofollow noopener" target="_blank">{title}</a>'
+    creator = E(img.get("creator") or "Unknown")
+    if img.get("creator_url"):
+        creator = f'<a href="{E(img["creator_url"])}" rel="nofollow noopener" target="_blank">{creator}</a>'
+    lic = E(img.get("license") or "")
+    if img.get("license_url"):
+        lic = f'<a href="{E(img["license_url"])}" rel="nofollow noopener" target="_blank">{lic}</a>'
+    return f"Photo: {title} by {creator}, {lic}"
+
+
+def figure(img, hero=False) -> str:
+    loading = 'fetchpriority="high"' if hero else 'loading="lazy"'
+    return (f'<figure class="{"hero" if hero else "inline"}">'
+            f'<img src="{BASE}{E(img["file"])}" alt="{E(img.get("alt") or "")}" '
+            f'width="{int(img.get("width") or 1600)}" height="{int(img.get("height") or 1000)}" {loading}>'
+            f'<figcaption>{credit_html(img)}</figcaption></figure>')
+
+
+def with_inline_image(html_body: str, img) -> str:
+    """Place a second photo just before the article's second H2 section."""
+    idx = [m.start() for m in re.finditer(r"<h2", html_body)]
+    if len(idx) < 2:
+        return html_body
+    return html_body[:idx[1]] + figure(img) + html_body[idx[1]:]
+
+
+def page(title, desc, content, canonical, og_image=None):
     year = dt.date.today().year
+    og = (f'<meta property="og:image" content="{BASE}{E(og_image)}">\n'
+          f'<meta name="twitter:card" content="summary_large_image">\n') if og_image else ""
     return f"""<!doctype html>
 <html lang="{CFG.get('language', 'en')}">
 <head>
@@ -62,7 +93,10 @@ def page(title, desc, content, canonical):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{canonical}">
-<link rel="alternate" type="application/rss+xml" href="{BASE}feed.xml">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{canonical}">
+{og}<link rel="alternate" type="application/rss+xml" href="{BASE}feed.xml">
 <link rel="stylesheet" href="{BASE}style.css">
 </head>
 <body>
@@ -83,19 +117,34 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
+    shutil.copytree(ROOT / "static", OUT, dirs_exist_ok=True)
     posts = load_posts()
 
     for p in posts:
         url = f"{BASE}{p['slug']}/"
+        imgs = [i for i in (p.get("images") or []) if (ROOT / "static" / i.get("file", "")).exists()]
+        p["images"] = imgs
+        article_html = render_body(p["body"])
+        if len(imgs) > 1:
+            article_html = with_inline_image(article_html, imgs[1])
         body = (f"<article><h1>{E(p['title'])}</h1>"
                 f"<p class=\"meta\">{E(p['date'])}</p>"
-                f"<p class=\"disclosure\">{E(CFG['affiliate_disclosure'])}</p>"
-                f"{render_body(p['body'])}</article>")
-        write(OUT / p["slug"] / "index.html", page(p["title"], p.get("description", ""), body, url))
+                + (figure(imgs[0], hero=True) if imgs else "")
+                + f"<p class=\"disclosure\">{E(CFG['affiliate_disclosure'])}</p>"
+                f"{article_html}</article>")
+        write(OUT / p["slug"] / "index.html",
+              page(p["title"], p.get("description", ""), body, url,
+                   og_image=imgs[0]["file"] if imgs else None))
+
+    def thumb(p):
+        if not p.get("images"):
+            return ""
+        i = p["images"][0]
+        return (f'<img class="thumb" src="{BASE}{E(i["file"])}" alt="{E(i.get("alt") or "")}" '
+                f'width="{int(i.get("width") or 1600)}" height="{int(i.get("height") or 1000)}" loading="lazy">')
 
     items = "".join(
-        f'<li><a href="{BASE}{p["slug"]}/">{E(p["title"])}</a>'
+        f'<li><a class="card" href="{BASE}{p["slug"]}/">{thumb(p)}<span class="t">{E(p["title"])}</span></a>'
         f'<p>{E(p.get("description", ""))}</p></li>' for p in posts
     ) or "<li>First articles coming soon.</li>"
     home = f"<h1>{E(CFG['site_name'])}</h1><p class=\"tagline\">{E(CFG['tagline'])}</p><ul class=\"posts\">{items}</ul>"
