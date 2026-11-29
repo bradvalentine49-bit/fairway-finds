@@ -1,0 +1,52 @@
+# ---- Site ----
+site_name: "Fairway Finds"
+tagline: "Honest golf gear guides and golf trip planning for everyday golfers"
+# Set automatically during setup: https://<github-username>.github.io/<repo-name>/
+base_url: "https://bradvalentine49-bit.github.io/fairway-finds/"
+language: "en"
+
+# ---- Niche (the bot writes everything around this) ----
+niche: "golf equipment, golf gadgets and golf travel for amateur golfers"
+audience: "mid- and high-handicap amateur golfers who want to buy the right gear and plan good-value golf trips without wasting money"
+tone: "friendly, practical, no hype, honest about trade-offs and who a product is NOT for"
+
+# ---- Bot behaviour ----
+model: "claude-sonnet-5-5"     # "claude-haiku-5-5" is cheaper; sonnet writes better
+articles_per_run: 1             # runs once a day -> ~30 articles/month
+min_words: 1200
+max_words: 1800
+refill_below: 5                 # when fewer pending keywords remain, bot brainstorms 20 more
+
+# ---- Affiliate products ----
+# The bot ONLY mentions-and-links products listed here.
+# Leave url empty until you're approved by an affiliate program: the product
+# shows as plain text, and every past article becomes a live link the moment
+# you fill the url in (the site rebuilds on the next change).
+affiliate_disclosure: >-
+  Some links on this site are affiliate links. If you buy through them we may
+  earn a small commission at no extra cost to you. It never changes what we recommend.
+products:
+  - slug: bushnell-pro-x3
+    name: "Bushnell Pro X3 rangefinder"
+    url: ""
+    notes: "premium laser rangefinder with slope; expensive, overkill for casual golfers"
+  - slug: garmin-approach-s70
+    name: "Garmin Approach S70 GPS golf watch"
+    url: ""
+    notes: "premium GPS watch with course maps; pricey, great for frequent players"
+  - slug: arccos-caddie
+    name: "Arccos Caddie shot-tracking sensors"
+    url: ""
+    notes: "automatic shot tracking and stats; needs a subscription"
+  - slug: rapsodo-mlm2pro
+    name: "Rapsodo MLM2PRO launch monitor"
+    url: ""
+    notes: "personal launch monitor for practice; some features need a subscription"
+  - slug: titleist-pro-v1
+    name: "Titleist Pro V1 golf balls"
+    url: ""
+    notes: "tour-level ball; expensive, not necessary for high handicappers who lose many balls"
+  - slug: sun-mountain-c130
+    name: "Sun Mountain C-130 cart bag"
+    url: ""
+    notes: "popular cart bag with lots of storage; heavy to carry"
