@@ -9,6 +9,31 @@ image_queries:
 - golfer checking distance on fairway
 - golf watch on wrist
 - golf course green with flag
+images:
+- file: images/gps-golf-watch-vs-rangefinder-1.jpg
+  alt: Juan de Fuca golf course fairway
+  width: 1280
+  height: 960
+  id: 99f512d6-6cdf-40b9-9837-024e8747a8b5
+  title: Juan de Fuca golf course fairway
+  creator: John Newcomb
+  creator_url: http://web.archive.org/web/20161023001823/http://www.panoramio.com/user/5393602?with_photo_id=66348607
+  license: CC BY 3.0
+  license_url: https://creativecommons.org/licenses/by/3.0/
+  source_url: https://commons.wikimedia.org/w/index.php?curid=54452644
+- file: images/gps-golf-watch-vs-rangefinder-2.jpg
+  alt: DSC 6936 Sunlit golf course fairway with a tranquil water hazard palm trees
+    and rolling hills in the distance
+  width: 1280
+  height: 852
+  id: 747e2be3-a23d-452f-adab-6b8816a9bed0
+  title: DSC 6936 Sunlit golf course fairway with a tranquil water hazard palm trees
+    and rolling hills in the distance
+  creator: PattayaPatrol
+  creator_url: https://www.flickr.com/people/PattayaPatrol
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  source_url: https://commons.wikimedia.org/w/index.php?curid=200464397
 ---
 
 For most mid- and high-handicap golfers, a GPS watch is the better buy. It shows front, middle and back yardages on every hole without aiming at anything, and it's already on your wrist. A laser rangefinder is more precise to a specific target, but it's slower and only works when you can see what you're aiming at. If you want exact numbers to the pin, choose the rangefinder. If a quick, reliable number is enough, choose the watch.
