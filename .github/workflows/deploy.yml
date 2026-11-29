@@ -3,11 +3,7 @@ name: Deploy site
 on:
   push:
     branches: [main]
-  workflow_run:            # pushes made by the bot itself don't trigger "push"
-    workflows: ["Write articles"]
-    types: [completed]
-    branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch: {}    # also started by the bot after auto-publishing
 
 permissions:
   contents: read
