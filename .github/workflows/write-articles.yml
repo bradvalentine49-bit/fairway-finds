@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: write-articles
@@ -56,6 +57,7 @@ jobs:
           git commit -m "New articles $(date -u +%F)"
           if [ "$AUTO_PUBLISH" = "true" ]; then
             git push origin HEAD:main
+            gh workflow run deploy.yml --ref main
           else
             git push origin drafts
             open=$(gh pr list --head drafts --state open --json number --jq 'length')
