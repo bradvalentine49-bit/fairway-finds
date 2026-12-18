@@ -239,7 +239,7 @@ def backfill_images():
     used = used_image_ids()
     for f in sorted(POSTS.glob("*.md")):
         meta, body = read_front(f)
-        if meta is None or meta.get("images"):
+        if meta is None or "images" in meta:  # an empty list means "reviewed, no photo"
             continue
         queries = meta.get("image_queries") or [meta.get("keyword", "")]
         imgs = find_images(queries + ["golf course"], meta.get("slug") or f.stem, used)
