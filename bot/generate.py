@@ -16,6 +16,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from images import find_images  # noqa: E402
+from review import review as final_review  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
@@ -230,6 +231,14 @@ def write_article(keyword: str) -> pathlib.Path:
     meta = {"title": title, "description": desc, "date": today, "keyword": keyword,
             "slug": slug, "image_queries": queries}
     meta["images"] = find_images(queries + [keyword], slug, used_image_ids())
+    if CFG.get("review", True):
+        r = final_review(meta, body, CFG)
+        print(f"Review of '{keyword}': {r['verdict']} | {r['reason']} | {r['notes']}")
+        if r["verdict"] != "publish":
+            for img in r["meta"].get("images") or []:
+                (ROOT / "static" / img["file"]).unlink(missing_ok=True)
+            raise ValueError(f"rejected in review: {r['reason']}")
+        meta, body = r["meta"], r["body"]
     write_front(path, meta, body)
     return path
 

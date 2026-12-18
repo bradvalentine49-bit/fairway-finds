@@ -15,6 +15,8 @@ model: "claude-sonnet-5-5"     # "claude-haiku-5-5" is cheaper; sonnet writes be
 articles_per_run: 1             # runs once a day -> ~30 articles/month
 min_words: 1200
 max_words: 1800
+review: true                    # final fact-check + photo review before publishing
+review_searches: 6              # max web searches per article review (~$0.01 each)
 refill_below: 5                 # when fewer pending keywords remain, bot brainstorms 20 more
 
 # ---- Affiliate products ----

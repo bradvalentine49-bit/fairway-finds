@@ -18,7 +18,7 @@ jobs:
   write:
     runs-on: ubuntu-latest
     env:
-      AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}   # set repo variable to "true" to skip review
+      AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH || 'true' }}   # publish automatically after the built-in review; set repo variable to "false" to use the drafts PR
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
