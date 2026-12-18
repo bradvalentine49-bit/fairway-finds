@@ -11,7 +11,7 @@ image_queries:
 - golf ball near the hole
 images:
 - file: images/best-putter-for-beginners-under-150-1.jpg
-  alt: Golf putter on green
+  alt: Golfer putting toward the hole on a green
   width: 1280
   height: 853
   id: f3b7a8de-9b3d-4288-bb95-eca48de26d2a
@@ -22,7 +22,7 @@ images:
   license_url: https://creativecommons.org/publicdomain/zero/1.0/deed.en/
   source_url: https://commons.wikimedia.org/w/index.php?curid=80013265
 - file: images/best-putter-for-beginners-under-150-2.jpg
-  alt: Hemlock Golf Club, Ludington, Michigan
+  alt: Putting green with a red flag and trees behind
   width: 1024
   height: 768
   id: 748250ec-5870-4a27-a681-be53bc130056

@@ -11,7 +11,7 @@ image_queries:
 - close up of golf iron clubhead
 images:
 - file: images/game-improvement-irons-vs-players-irons-for-20-handicap-1.jpg
-  alt: Golf Sport
+  alt: Irons and woods in a golf bag beside a fairway
   width: 960
   height: 640
   id: ddf720fd-91de-4534-91a9-4a60817a3964
@@ -22,7 +22,7 @@ images:
   license_url: https://creativecommons.org/publicdomain/zero/1.0/
   source_url: https://stocksnap.io/photo/golf-sport-GGMIWWPFNR
 - file: images/game-improvement-irons-vs-players-irons-for-20-handicap-2.jpg
-  alt: Free close golf ball green
+  alt: Golf ball resting on short grass
   width: 1024
   height: 644
   id: 77fbb407-3199-434e-9077-70215df4d843

@@ -11,8 +11,7 @@ image_queries:
 - golf towel clipped to golf bag
 images:
 - file: images/best-golf-gloves-for-sweaty-hands-1.jpg
-  alt: DSC 6985 Golfer in a red shirt lines up a bunker shot on a sunny day with a
-    lake and green in the background
+  alt: Golfer playing a shot from a sand bunker
   width: 1280
   height: 852
   id: 7ef2b9b4-df5b-4fbb-992b-19694be6ec06
@@ -23,19 +22,6 @@ images:
   license: CC BY-SA 4.0
   license_url: https://creativecommons.org/licenses/by-sa/4.0/
   source_url: https://commons.wikimedia.org/w/index.php?curid=200378932
-- file: images/best-golf-gloves-for-sweaty-hands-2.jpg
-  alt: DZ6 2494 Delicate pink-and-white plumeria blooms reaching out over a sunlit
-    golf course fairway
-  width: 1280
-  height: 852
-  id: 31f6771c-d5b8-4a44-af70-c08734f03a87
-  title: DZ6 2494 Delicate pink-and-white plumeria blooms reaching out over a sunlit
-    golf course fairway
-  creator: PattayaPatrol
-  creator_url: https://www.flickr.com/people/PattayaPatrol
-  license: CC BY-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  source_url: https://commons.wikimedia.org/w/index.php?curid=189150505
 ---
 
 The best golf gloves for sweaty hands are usually thin synthetic or hybrid gloves with perforated or mesh panels and moisture-wicking fabric. Rain-style gloves are also worth considering, because they are designed to grip better as they get damp. Soft cabretta leather feels great when dry, but it can turn slick and stiff once soaked, and it wears out faster if you sweat heavily.

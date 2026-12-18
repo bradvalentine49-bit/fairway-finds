@@ -9,33 +9,7 @@ image_queries:
 - golf driver on tee box
 - golfer teeing off fairway
 - golfer watching drive curve right
-images:
-- file: images/best-driver-for-high-handicappers-with-a-slice-1.jpg
-  alt: DSC 6953 Three friends pose with their drivers on a sunny tee box ready for
-    a round of golf
-  width: 1280
-  height: 852
-  id: a088a6e4-47a9-471a-8203-eda9ab8550ae
-  title: DSC 6953 Three friends pose with their drivers on a sunny tee box ready for
-    a round of golf
-  creator: PattayaPatrol
-  creator_url: https://www.flickr.com/people/PattayaPatrol
-  license: CC BY-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  source_url: https://commons.wikimedia.org/w/index.php?curid=200272466
-- file: images/best-driver-for-high-handicappers-with-a-slice-2.jpg
-  alt: DSC 6948 Golfer in blue teeing off on a sunny day focused on his drive down
-    the fairway
-  width: 1280
-  height: 852
-  id: a66cea7c-d20c-40ae-89fd-2775257cb1e1
-  title: DSC 6948 Golfer in blue teeing off on a sunny day focused on his drive down
-    the fairway
-  creator: PattayaPatrol
-  creator_url: https://www.flickr.com/people/PattayaPatrol
-  license: CC BY-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  source_url: https://commons.wikimedia.org/w/index.php?curid=200377825
+images: []
 ---
 
 The best driver for high handicappers with a slice is a high-MOI (very forgiving) head with a draw bias, 10.5° or more of loft, and a shaft that matches your swing speed. Draw-biased "Max" or "SFT"-style models from the major brands are the usual starting point. Keep expectations realistic, though. A driver can reduce a slice, but it rarely cures one.

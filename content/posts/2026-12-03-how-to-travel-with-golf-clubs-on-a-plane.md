@@ -10,20 +10,8 @@ image_queries:
 - golf clubs in hard case
 - golf course fairway at sunrise
 images:
-- file: images/how-to-travel-with-golf-clubs-on-a-plane-1.jpg
-  alt: Trees and golf course at Sunriver
-  width: 1280
-  height: 853
-  id: fd9ee749-6349-4b66-9a56-db6a85cc5f9f
-  title: Trees and golf course at Sunriver
-  creator: Kirt Edblom from Corvallis, Oregon, United States
-  creator_url: https://www.flickr.com/people/27190564@N02
-  license: CC BY-SA 2.0
-  license_url: https://creativecommons.org/licenses/by-sa/2.0/
-  source_url: https://commons.wikimedia.org/w/index.php?curid=45896323
 - file: images/how-to-travel-with-golf-clubs-on-a-plane-2.jpg
-  alt: DSC 7015 A peaceful golf course fairway with a central water hazard and green
-    banks under a clear blue sky
+  alt: Winding water hazard crossing a golf course
   width: 1280
   height: 852
   id: adc53b43-b7fe-48ba-849a-ec8e07c988ba

@@ -11,7 +11,7 @@ image_queries:
 - golf bag dividers and pockets close up
 images:
 - file: images/best-golf-bag-for-walking-vs-riding-1.jpg
-  alt: Close white golf ball green
+  alt: Golf ball sitting on a fairway
   width: 1024
   height: 683
   id: ebce20d8-d69c-4b0c-8e2d-3229d3f47d46
@@ -22,7 +22,7 @@ images:
   license_url: https://creativecommons.org/publicdomain/zero/1.0/
   source_url: https://www.rawpixel.com/image/5918220/image-public-domain-free-sport
 - file: images/best-golf-bag-for-walking-vs-riding-2.jpg
-  alt: Free close golf ball green
+  alt: Golf ball on a tee with hills in the distance
   width: 1024
   height: 683
   id: 36ade26e-9e1a-4cab-8fe8-cbc7627b7b1e

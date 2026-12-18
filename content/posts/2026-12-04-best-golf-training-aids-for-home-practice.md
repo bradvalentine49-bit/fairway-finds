@@ -11,8 +11,7 @@ image_queries:
 - alignment sticks on grass
 images:
 - file: images/best-golf-training-aids-for-home-practice-1.jpg
-  alt: DSC 7017 A sunlit golf course fairway with a sand bunker and water hazard under
-    a clear blue sky
+  alt: Golf course with a cart path and a distant water hazard
   width: 1280
   height: 852
   id: d42caaa7-624f-4264-8726-42e5295ace25
@@ -24,8 +23,7 @@ images:
   license_url: https://creativecommons.org/licenses/by-sa/4.0/
   source_url: https://commons.wikimedia.org/w/index.php?curid=200272552
 - file: images/best-golf-training-aids-for-home-practice-2.jpg
-  alt: DSC 6924 Sunny golf course fairway beside a calm waterway with palm trees casting
-    long shadows under a clear blue sky
+  alt: Palm trees beside a river on a golf course
   width: 1280
   height: 852
   id: 20288d20-2920-41ba-8968-38e4e9355962

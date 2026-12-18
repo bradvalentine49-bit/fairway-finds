@@ -11,7 +11,7 @@ image_queries:
 - golf ball near hole
 images:
 - file: images/blade-putter-vs-mallet-putter-for-amateurs-1.jpg
-  alt: GOLF DE PENHA LONGA Portugal
+  alt: Golf course and resort hotel below misty hills
   width: 1024
   height: 768
   id: 9bd12164-144e-4ac2-8a39-45a1d3ec4b8c
@@ -22,7 +22,7 @@ images:
   license_url: https://creativecommons.org/licenses/by/2.0/
   source_url: https://www.flickr.com/photos/13878737@N05/1413021987
 - file: images/blade-putter-vs-mallet-putter-for-amateurs-2.jpg
-  alt: Hemlock Golf Club, Ludington, Michigan
+  alt: Green with a red flag and trees in the background
   width: 1024
   height: 768
   id: 3065d5c8-6a01-4904-a671-66fe936e8c54

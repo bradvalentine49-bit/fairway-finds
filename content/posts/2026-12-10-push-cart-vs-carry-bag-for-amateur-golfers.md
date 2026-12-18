@@ -11,7 +11,7 @@ image_queries:
 - golfer walking course
 images:
 - file: images/push-cart-vs-carry-bag-for-amateur-golfers-1.jpg
-  alt: Free close golf ball green
+  alt: Golf ball on the edge of the hole
   width: 1024
   height: 717
   id: 8ee9dae8-47e6-4fde-90ce-e0a95dc7a086
@@ -22,7 +22,7 @@ images:
   license_url: https://creativecommons.org/publicdomain/zero/1.0/
   source_url: https://www.rawpixel.com/image/5920483/photo-image-public-domain-green-nature
 - file: images/push-cart-vs-carry-bag-for-amateur-golfers-2.jpg
-  alt: Free close golf ball green
+  alt: Golf ball on a fairway with autumn trees behind
   width: 1024
   height: 768
   id: 6ce1fb16-d328-47db-a100-a653c662c204

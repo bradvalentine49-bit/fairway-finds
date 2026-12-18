@@ -11,7 +11,7 @@ image_queries:
 - golf course green with flag
 images:
 - file: images/gps-golf-watch-vs-rangefinder-1.jpg
-  alt: Juan de Fuca golf course fairway
+  alt: Golf green with a flag, a pond and evergreen trees
   width: 1280
   height: 960
   id: 99f512d6-6cdf-40b9-9837-024e8747a8b5
@@ -22,8 +22,7 @@ images:
   license_url: https://creativecommons.org/licenses/by/3.0/
   source_url: https://commons.wikimedia.org/w/index.php?curid=54452644
 - file: images/gps-golf-watch-vs-rangefinder-2.jpg
-  alt: DSC 6936 Sunlit golf course fairway with a tranquil water hazard palm trees
-    and rolling hills in the distance
+  alt: Fairway with a lake, a palm tree and hills behind
   width: 1280
   height: 852
   id: 747e2be3-a23d-452f-adab-6b8816a9bed0

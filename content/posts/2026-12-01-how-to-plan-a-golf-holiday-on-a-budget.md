@@ -11,8 +11,7 @@ image_queries:
 - friends walking golf course
 images:
 - file: images/how-to-plan-a-golf-holiday-on-a-budget-1.jpg
-  alt: DZ6 2423 A sunlit golf course with a neatly raked bunker in the foreground
-    and palm trees lining the fairway
+  alt: Sand bunker beside a green with palm trees behind
   width: 1280
   height: 852
   id: 1d18a6ed-15b1-4ada-b5c9-a898b56b419e
@@ -24,8 +23,7 @@ images:
   license_url: https://creativecommons.org/licenses/by-sa/4.0/
   source_url: https://commons.wikimedia.org/w/index.php?curid=189150244
 - file: images/how-to-plan-a-golf-holiday-on-a-budget-2.jpg
-  alt: DZ6 2476 Sunlight dappling the fairway as a peaceful morning stroll winds through
-    the trees on the golf course
+  alt: Shaded cart path between trees on a golf course
   width: 1280
   height: 852
   id: 22238635-4bfd-484a-9c83-421afbe91371

@@ -11,7 +11,7 @@ image_queries:
 - golfer searching for ball near water
 images:
 - file: images/best-golf-balls-for-high-handicappers-1.jpg
-  alt: Golf ball on tee
+  alt: Driver lined up behind a golf ball on a tee
   width: 1280
   height: 960
   id: 1d5bae08-a4de-4da9-b120-bfbdb057d335
@@ -22,7 +22,7 @@ images:
   license_url: https://creativecommons.org/publicdomain/zero/1.0/deed.en/
   source_url: https://commons.wikimedia.org/w/index.php?curid=80318307
 - file: images/best-golf-balls-for-high-handicappers-2.jpg
-  alt: Golf ball with tee
+  alt: Golf ball on a tee on a closely mown fairway
   width: 1280
   height: 853
   id: 980e7f58-e1c9-447d-8548-7520c9f818e6

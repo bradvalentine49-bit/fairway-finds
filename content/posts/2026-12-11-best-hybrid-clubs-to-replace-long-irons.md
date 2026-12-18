@@ -11,7 +11,7 @@ image_queries:
 - golfer hitting approach shot from rough
 images:
 - file: images/best-hybrid-clubs-to-replace-long-irons-1.jpg
-  alt: Golf clubs sticking out of a bag on the back of a golf cart
+  alt: Golf clubs in a bag on the back of a golf cart
   width: 1280
   height: 853
   id: 89efa261-b567-45a8-b808-b812cce8cf59
@@ -21,19 +21,6 @@ images:
   license: CC0
   license_url: https://creativecommons.org/publicdomain/zero/1.0/
   source_url: https://wordpress.org/photos/photo/9666202752/
-- file: images/best-hybrid-clubs-to-replace-long-irons-2.jpg
-  alt: DZ6 2482 Preparing for the next tee clubs ready in the cart as a golfer sizes
-    up the shot on a sunny fairway
-  width: 1280
-  height: 852
-  id: c676482d-814b-4112-90d5-24d4ffe9d4cb
-  title: DZ6 2482 Preparing for the next tee clubs ready in the cart as a golfer sizes
-    up the shot on a sunny fairway
-  creator: PattayaPatrol
-  creator_url: https://www.flickr.com/people/PattayaPatrol
-  license: CC BY-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  source_url: https://commons.wikimedia.org/wiki/Special:Redirect/page/189045683
 ---
 
 The best hybrids to replace your long irons have forgiving heads, lofts that match the irons they replace, and shafts that suit your swing speed. For most mid- and high-handicap golfers, that means swapping the 3-, 4- and often 5-iron for hybrids with roughly 19° to 26° of loft. Several brands make good ones, so the model matters less than getting the loft gaps, shaft and head shape right.

@@ -11,8 +11,7 @@ image_queries:
 - golf clubs in bag
 images:
 - file: images/best-wedges-for-high-handicappers-1.jpg
-  alt: DZ6 2452 A golfer carefully plays a shot from a large sand bunker on a sunny
-    golf course
+  alt: Golfer playing out of a large greenside bunker
   width: 1280
   height: 852
   id: 83b77ba0-314e-4ac9-bf95-a341fcbe6491
@@ -23,17 +22,6 @@ images:
   license: CC BY-SA 4.0
   license_url: https://creativecommons.org/licenses/by-sa/4.0/
   source_url: https://commons.wikimedia.org/w/index.php?curid=189154049
-- file: images/best-wedges-for-high-handicappers-2.jpg
-  alt: Golf Clubs - Callaway X Prototype Utility Irons
-  width: 1000
-  height: 696
-  id: 5f447a6c-0fcb-4caf-ac31-9ac085d4afd8
-  title: Golf Clubs - Callaway X Prototype Utility Irons
-  creator: TourProGolfClubs
-  creator_url: https://www.flickr.com/photos/80715750@N03
-  license: CC BY 2.0
-  license_url: https://creativecommons.org/licenses/by/2.0/
-  source_url: https://www.flickr.com/photos/80715750@N03/7400078386
 ---
 
 The best wedges for high handicappers are forgiving, game-improvement-style wedges with a wide sole, mid-to-high bounce, a cavity or perimeter-weighted back, and lofts that evenly fill the gap below your pitching wedge. Most players in this range need only two or three wedges. Fancy grinds, razor-thin soles and tour-style blades usually cost strokes rather than save them.

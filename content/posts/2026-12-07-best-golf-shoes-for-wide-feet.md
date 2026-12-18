@@ -9,33 +9,7 @@ image_queries:
 - golf shoes on fairway grass
 - golfer walking course
 - measuring foot width with tape measure
-images:
-- file: images/best-golf-shoes-for-wide-feet-1.jpg
-  alt: DSC 7008 A golfer in a white hat and polo follows through on a swing sending
-    a divot of grass into the air on a sunny co
-  width: 1280
-  height: 852
-  id: 6986fb8c-95ad-4e20-8293-a98b69463355
-  title: DSC 7008 A golfer in a white hat and polo follows through on a swing sending
-    a divot of grass into the air on a sunny co
-  creator: PattayaPatrol
-  creator_url: https://www.flickr.com/people/PattayaPatrol
-  license: CC BY-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  source_url: https://commons.wikimedia.org/w/index.php?curid=200378965
-- file: images/best-golf-shoes-for-wide-feet-2.jpg
-  alt: DSC 6977 A golfer lines up a tee shot on a sunny day poised to drive down the
-    fairway
-  width: 1280
-  height: 852
-  id: 5a6b0e40-200b-48d4-8f12-2c347b4d27a1
-  title: DSC 6977 A golfer lines up a tee shot on a sunny day poised to drive down
-    the fairway
-  creator: PattayaPatrol
-  creator_url: https://www.flickr.com/people/PattayaPatrol
-  license: CC BY-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  source_url: https://commons.wikimedia.org/w/index.php?curid=200378000
+images: []
 ---
 
 The best golf shoes for wide feet come in true wide widths (usually marked W, WW, 2E or 4E), not just a longer length. They also have a roomy toe box and a flexible upper. FootJoy and New Balance are sensible places to start, since both have offered width options in golf. Availability changes by model and season, so confirm the width on the product page before you order.

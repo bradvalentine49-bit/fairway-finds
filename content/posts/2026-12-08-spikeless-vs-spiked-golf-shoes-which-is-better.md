@@ -10,19 +10,8 @@ image_queries:
 - golfer walking fairway
 - golf shoe cleats close up
 images:
-- file: images/spikeless-vs-spiked-golf-shoes-which-is-better-1.jpg
-  alt: Old Golf Course Fairway
-  width: 1024
-  height: 678
-  id: fb07bc7c-12ba-43df-b42e-66a0d21feff4
-  title: Old Golf Course Fairway
-  creator: wackybadger
-  creator_url: https://www.flickr.com/photos/8584048@N05
-  license: CC BY-SA 2.0
-  license_url: https://creativecommons.org/licenses/by-sa/2.0/
-  source_url: https://www.flickr.com/photos/8584048@N05/26138524277
 - file: images/spikeless-vs-spiked-golf-shoes-which-is-better-2.jpg
-  alt: Mill Creek Golf Course - Fairway North Course
+  alt: Autumn trees around a fairway with a course sign
   width: 1024
   height: 683
   id: cb916658-2ac9-4c51-bd4e-a6625735fb33

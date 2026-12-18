@@ -10,21 +10,8 @@ image_queries:
 - golfer chipping onto green
 - golf bag with clubs on cart
 images:
-- file: images/how-many-wedges-should-a-high-handicapper-carry-1.jpg
-  alt: DZ6 2486 Couple enjoying a sunny round of golf - man lining up a shot while
-    his partner watches beside the golf cart
-  width: 1280
-  height: 852
-  id: 055524ea-a739-4b92-867a-e9221b95a7ce
-  title: DZ6 2486 Couple enjoying a sunny round of golf - man lining up a shot while
-    his partner watches beside the golf cart
-  creator: PattayaPatrol
-  creator_url: https://www.flickr.com/people/PattayaPatrol
-  license: CC BY-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  source_url: https://commons.wikimedia.org/wiki/Special:Redirect/page/189045619
 - file: images/how-many-wedges-should-a-high-handicapper-carry-2.jpg
-  alt: Cantigny Golf Course, Wheaton, Illinois
+  alt: Striped putting green with a flagstick
   width: 1024
   height: 768
   id: 72403c30-0daa-49b4-b9f8-d9d51ce37486

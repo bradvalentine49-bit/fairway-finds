@@ -11,8 +11,7 @@ image_queries:
 - golfer reviewing shot data on phone at range
 images:
 - file: images/is-a-launch-monitor-worth-it-for-amateurs-1.jpg
-  alt: Patchy Bermuda grass infestations in golf course fairways comprised of Seashore
-    paspalum
+  alt: Aerial view of a fairway beside a lake
   width: 1024
   height: 576
   id: 3030d366-e2a2-4724-a867-21e41b6cddbb
@@ -24,8 +23,7 @@ images:
   license_url: https://creativecommons.org/publicdomain/zero/1.0/
   source_url: https://www.flickr.com/photos/62295966@N07/19874194843
 - file: images/is-a-launch-monitor-worth-it-for-amateurs-2.jpg
-  alt: Patches of Bermuda grass encroaching as a weed on a golf course fairway in
-    Hawaii
+  alt: Aerial view of a fairway with several sand bunkers
   width: 1024
   height: 576
   id: 8f16d1a7-7d3b-4ae6-94f7-2aa9447a6150

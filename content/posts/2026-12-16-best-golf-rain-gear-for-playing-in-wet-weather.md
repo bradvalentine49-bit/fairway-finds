@@ -10,19 +10,8 @@ image_queries:
 - golf umbrella on course
 - wet golf glove and club grip
 images:
-- file: images/best-golf-rain-gear-for-playing-in-wet-weather-1.jpg
-  alt: Eagle Watch Golf - Woodstock Georgia
-  width: 1024
-  height: 768
-  id: d7fcc6e8-b11b-4d03-9a20-e50dc3633eff
-  title: Eagle Watch Golf - Woodstock Georgia
-  creator: danperry.com
-  creator_url: https://www.flickr.com/photos/71018547@N00
-  license: CC BY 2.0
-  license_url: https://creativecommons.org/licenses/by/2.0/
-  source_url: https://www.flickr.com/photos/71018547@N00/5129929152
 - file: images/best-golf-rain-gear-for-playing-in-wet-weather-2.jpg
-  alt: Carnegie Shield - Royal Dornoch Golf Club, August 2007
+  alt: Golf cart driving through standing water on a wet course
   width: 1024
   height: 719
   id: 5c7d3fa2-f3db-488c-bb73-c5a1279e537a

@@ -7,7 +7,7 @@ keyword: best golf rangefinder for beginners
 slug: best-golf-rangefinder-for-beginners
 images:
 - file: images/best-golf-rangefinder-for-beginners-1.jpg
-  alt: El Gouna - Golf course fairway
+  alt: Wide golf fairway under a cloudy blue sky
   width: 1280
   height: 960
   id: 0d6ec85b-448e-4ac5-b0cd-a2410fdc67e7
@@ -18,8 +18,7 @@ images:
   license_url: https://creativecommons.org/licenses/by-sa/4.0/
   source_url: https://commons.wikimedia.org/w/index.php?curid=202049376
 - file: images/best-golf-rangefinder-for-beginners-2.jpg
-  alt: DZ6 2459 Sunlit golf course fairway with a sand bunker in the foreground and
-    trees under a clear blue sky
+  alt: Sunlit fairway curving past a large sand bunker
   width: 1280
   height: 852
   id: 41f34d65-599a-47ef-80b0-68b69abd222e

@@ -11,7 +11,7 @@ image_queries:
 - golf course fairway at sunrise
 images:
 - file: images/what-to-pack-for-a-golf-trip-1.jpg
-  alt: Golf cart bag grass field
+  alt: Golf bag on a push cart on a fairway
   width: 1024
   height: 527
   id: 5e585d85-bd29-4da1-a500-9ab8db9d3c75
@@ -21,17 +21,6 @@ images:
   license: CC0
   license_url: https://creativecommons.org/publicdomain/zero/1.0/
   source_url: https://www.rawpixel.com/image/6027650/photo-image-public-domain-free-grass
-- file: images/what-to-pack-for-a-golf-trip-2.jpg
-  alt: Golf cart bag grass field
-  width: 1024
-  height: 683
-  id: dbacf374-1595-44aa-9f85-34dd54d82499
-  title: Golf cart bag grass field
-  creator: Unknown
-  creator_url: ''
-  license: CC0
-  license_url: https://creativecommons.org/publicdomain/zero/1.0/
-  source_url: https://www.rawpixel.com/image/6023899/photo-image-public-domain-free-grass
 ---
 
 Here's what to pack for a golf trip: your clubs (or a plan to rent), plenty of inexpensive balls, tees, gloves, a ball marker and divot tool, two or three weather-appropriate outfits, comfortable golf shoes, rain gear, sun protection, and a way to measure distance. Everything else is optional. Most amateurs overpack, then pay for it in baggage fees and a heavy bag. This checklist separates what you need from what's nice to have.
