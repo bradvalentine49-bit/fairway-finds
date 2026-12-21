@@ -18,6 +18,13 @@ max_words: 1800
 review: true                    # final fact-check + photo review before publishing
 review_searches: 6              # max web searches per article review (~$0.01 each)
 refill_below: 5                 # when fewer pending keywords remain, bot brainstorms 20 more
+photo_retries_per_run: 2        # older articles with no photo get another try each run (max 3 tries each)
+
+# ---- Search engines ----
+# Paste the code from Google Search Console ("HTML tag" method: just the content="..." value)
+# and from Bing Webmaster Tools to verify the site. The next build adds the tags.
+google_site_verification: ""
+bing_site_verification: ""
 
 # ---- Affiliate products ----
 # The bot ONLY mentions-and-links products listed here.

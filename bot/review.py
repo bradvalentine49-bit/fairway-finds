@@ -31,7 +31,8 @@ Check and fix:
 3. COPY. Clear, tight, friendly-expert tone; no filler or cliches; US English; short paragraphs;
    descriptive headings; keyword used naturally; ends with a "## FAQ" section.
 4. LINKS. Affiliate links must stay exactly as [Name](aff:SLUG) using only these slugs:
-   {slugs}. No other links. Do not add the title as a heading.
+   {slugs}. No other links. Do not add the title as a heading. Do not add image markdown
+   (![...](...)) to the body: kept photos are placed on the page automatically.
 5. PHOTOS. {n_images} photo(s) are attached in order (Photo 1, Photo 2...). Remove a photo if it
    is not clearly golf-related, is low quality, shows an identifiable person's face prominently,
    or shows a brand name or logo prominently. For kept photos, write alt text (under 15 words)
@@ -158,3 +159,51 @@ def review(meta: dict, body: str, cfg: dict) -> dict:
     new_meta["images"] = kept
     return {"verdict": r["verdict"], "reason": r["reason"], "notes": r["notes"],
             "meta": new_meta, "body": new_body}
+
+
+PHOTO_PROMPT = """You are the photo editor of Fairway Finds, a golf gear and golf travel website.
+The article is titled "{title}". {n} candidate photo(s) are attached in order (Photo 1, Photo 2...).
+Keep a photo only if it is clearly golf-related, suits this article, is good quality, does not
+prominently show an identifiable person's face, and does not prominently show a brand name or logo.
+For kept photos, write alt text (under 15 words) that plainly describes what the photo shows.
+
+Reply with exactly one line per photo and nothing else:
+{lines}"""
+
+
+def review_photos(meta: dict, cfg: dict) -> list:
+    """Vision-only check for photos added to an already-published article.
+    Returns the kept images (with new alt text) and deletes the rest. Never raises."""
+    images = meta.get("images") or []
+    if not images:
+        return []
+    lines = "".join(f"IMAGE {i}: keep | <alt text>  OR  IMAGE {i}: remove | <reason>\n"
+                    for i in range(1, len(images) + 1))
+    try:
+        if DRY_RUN:
+            raw = "".join(f"IMAGE {i}: keep | Test photo alt\n" for i in range(1, len(images) + 1))
+        else:
+            import anthropic
+            content = [{"type": "text", "text": PHOTO_PROMPT.format(
+                title=meta.get("title", ""), n=len(images), lines=lines)}] + _image_blocks(images)
+            msg = anthropic.Anthropic().messages.create(
+                model=cfg.get("review_model", cfg["model"]), max_tokens=800,
+                messages=[{"role": "user", "content": content}])
+            raw = "".join(b.text for b in msg.content if b.type == "text")
+        decisions = {}
+        for m in re.finditer(r"^IMAGE (\d+):\s*(keep|remove)\s*\|?\s*(.*)$", raw, re.M | re.I):
+            decisions[int(m.group(1))] = (m.group(2).lower(), m.group(3).strip())
+    except Exception as e:
+        print(f"Photo review failed: {e}")
+        decisions = {}
+    kept = []
+    for i, img in enumerate(images, 1):
+        action, text = decisions.get(i, ("remove", ""))
+        if action == "keep":
+            img = dict(img)
+            if text and not text.startswith("<"):
+                img["alt"] = text
+            kept.append(img)
+        else:
+            (ROOT / "static" / img["file"]).unlink(missing_ok=True)
+    return kept

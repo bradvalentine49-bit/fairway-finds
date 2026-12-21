@@ -3,6 +3,7 @@ title: 'Best Golf Trips in Europe for Amateur Golfers: 5 Picks'
 description: Compare the best golf trips in Europe for amateur golfers, from Portugal
   and Spain to Scotland and Ireland, with tips on playability, cost and season.
 date: '2026-12-20'
+updated: '2026-12-21'
 keyword: best golf trips in europe for amateur golfers
 slug: best-golf-trips-in-europe-for-amateur-golfers
 image_queries:
@@ -72,7 +73,7 @@ Farther along the Spanish coast, the Costa Blanca and Murcia offer another clust
 
 ### 4. Scotland: a bucket-list trip, with caveats
 
-Links golf in Scotland is special, and the setting is part of the appeal. St Andrews is the obvious draw. The Old Course is a public course, but every player must carry a current official handicap certificate or record from an affiliated club. Tee times are available through a daily ballot drawn 48 hours before play, or through advance applications and packages. Because ballot times can't be guaranteed, book other courses nearby to fill out your schedule.
+Links golf in Scotland is special, and the setting is part of the appeal. St Andrews is the obvious draw. The Old Course is a public course, but every player must carry a current official handicap certificate or record from an affiliated club, with a handicap of 36 or lower (the limit is the same for men and women). Tee times are available through a daily ballot drawn 48 hours before play, or through advance applications and packages. Because ballot times can't be guaranteed, book other courses nearby to fill out your schedule.
 
 **Good for:** golfers who want history and a true links test, and who accept the weather as part of the experience.
 

@@ -16,7 +16,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from images import find_images  # noqa: E402
-from review import review as final_review  # noqa: E402
+from review import review as final_review, review_photos  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
@@ -258,6 +258,30 @@ def backfill_images():
             print(f"Added {len(imgs)} image(s) to {f.name}")
 
 
+def retry_missing_photos(limit: int):
+    """Published articles that ended up with no photo get another try (photo-only
+    review, so the text is untouched). Gives up on an article after 3 attempts."""
+    used = used_image_ids()
+    done = 0
+    for f in sorted(POSTS.glob("*.md"), reverse=True):
+        if done >= limit:
+            break
+        meta, body = read_front(f)
+        if meta is None or meta.get("images") or meta.get("photo_attempts", 0) >= 3:
+            continue
+        if "images" not in meta:  # handled by backfill_images
+            continue
+        done += 1
+        queries = (meta.get("image_queries") or []) + [meta.get("keyword", "")]
+        imgs = find_images(queries, meta.get("slug") or f.stem, used)
+        meta["images"] = review_photos({**meta, "images": imgs}, CFG) if imgs else []
+        meta["photo_attempts"] = meta.get("photo_attempts", 0) + 1
+        for i in meta["images"]:
+            used.add(i.get("id"))
+        write_front(f, meta, body)
+        print(f"Photo retry for {f.name}: {len(meta['images'])} photo(s) kept")
+
+
 def main():
     POSTS.mkdir(parents=True, exist_ok=True)
     rows = refill_keywords(load_keywords())
@@ -283,6 +307,7 @@ def main():
     if written == 0:
         print("No articles written.")
     backfill_images()
+    retry_missing_photos(int(CFG.get("photo_retries_per_run", 2)))
 
 
 if __name__ == "__main__":

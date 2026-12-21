@@ -10,6 +10,8 @@ import json
 import os
 import pathlib
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -22,10 +24,33 @@ MAX_WIDTH = 1280
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 
 
-def _get(url: str, timeout: int = 30) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def _get(url: str, timeout: int = 30, tries: int = 3) -> bytes:
+    """GET with polite retries: Openverse rate-limits anonymous use (HTTP 429)."""
+    for attempt in range(tries):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and attempt < tries - 1:
+                wait = int(e.headers.get("Retry-After") or 0) or 10 * (attempt + 1)
+                time.sleep(min(wait, 60))
+                continue
+            raise
+
+
+def _download(r) -> bytes:
+    """Download the original; if the host refuses (Flickr often returns 403 to
+    GitHub's servers), fall back to Openverse's full-size cached copy."""
+    try:
+        return _get(r["url"], timeout=60, tries=1)
+    except Exception as first:
+        if r.get("_pexels") or str(r.get("id", "")).startswith("dry"):
+            raise
+        try:
+            return _get(f"{API}{r['id']}/thumb/?full_size=true&compressed=false", timeout=60)
+        except Exception:
+            raise first
 
 
 def license_label(lic: str, version: str) -> str:
@@ -56,6 +81,7 @@ def search(query: str):
     params = urllib.parse.urlencode({
         "q": query, "license": LICENSES, "page_size": 20, "mature": "false",
     })
+    time.sleep(2)  # stay under the anonymous rate limit
     data = json.loads(_get(f"{API}?{params}"))
     return data.get("results", [])
 
@@ -120,8 +146,10 @@ def _save(r, filename: str):
     if DRY_RUN:
         im = Image.new("RGB", (1600, 1000), (120, 160, 110))
     else:
-        im = Image.open(io.BytesIO(_get(r["url"], timeout=60)))
+        im = Image.open(io.BytesIO(_download(r)))
         im = ImageOps.exif_transpose(im).convert("RGB")
+    if im.width < 900:
+        raise ValueError(f"image too small ({im.width}px)")
     if im.width > MAX_WIDTH:
         im = im.resize((MAX_WIDTH, round(im.height * MAX_WIDTH / im.width)), Image.LANCZOS)
     path = IMG_DIR / filename
@@ -132,7 +160,7 @@ def _save(r, filename: str):
 def find_images(queries, slug: str, used_ids: set, wanted: int = 2):
     """Return up to `wanted` image dicts for front matter. Never raises."""
     found = []
-    for q in [q for q in queries if q] + ["golf course fairway", "golf ball green"]:
+    for q in [q for q in queries if q] + ["golf course fairway", "golf ball green", "golf green flag", "golf clubs bag"]:
         if len(found) >= wanted:
             break
         try:

@@ -7,21 +7,9 @@ keyword: cheapest golf destinations in the us for a group trip
 slug: cheapest-golf-destinations-in-the-us-for-a-group-trip
 image_queries:
 - golf course fairway
-- group of golfers on cart path
+- golf cart on course
 - golf clubs in bag
-images:
-- file: images/cheapest-golf-destinations-in-the-us-for-a-group-trip-2.jpg
-  alt: Pink and white plumeria blooms on a bare branch beside a golf cart path
-  width: 1280
-  height: 852
-  id: 31f6771c-d5b8-4a44-af70-c08734f03a87
-  title: DZ6 2494 Delicate pink-and-white plumeria blooms reaching out over a sunlit
-    golf course fairway
-  creator: PattayaPatrol
-  creator_url: https://www.flickr.com/people/PattayaPatrol
-  license: CC BY-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  source_url: https://commons.wikimedia.org/w/index.php?curid=189150505
+images: []
 ---
 
 The cheapest golf destinations in the US for a group trip are generally Myrtle Beach (South Carolina), the Sandhills area around Pinehurst (North Carolina), Alabama's Robert Trent Jones Golf Trail, St. George (Utah) and Mesquite (Nevada), and desert cities like Phoenix or Palm Springs in summer. Orlando can also work in its slow season. These places share the same ingredients: many courses competing for your business, affordable lodging, and package deals built for groups.
@@ -138,5 +126,3 @@ It depends. Packages can save money and simplify planning for groups, but they m
 ### How many rounds should a group plan on a budget trip?
 
 Pick a pace your whole group can enjoy, such as a few rounds over a long weekend. Fewer rounds leave room for rest and keep costs predictable, while adding rounds raises costs quickly through green fees and cart rentals.
-
-![Pink and white plumeria blooms on a bare branch beside a golf cart path](photo-2)
