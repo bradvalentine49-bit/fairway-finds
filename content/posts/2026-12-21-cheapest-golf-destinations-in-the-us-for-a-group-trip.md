@@ -9,7 +9,19 @@ image_queries:
 - golf course fairway
 - golf cart on course
 - golf clubs in bag
-images: []
+images:
+- file: images/cheapest-golf-destinations-in-the-us-for-a-group-trip-2.jpg
+  alt: Golf course fairway lined with orange autumn trees under a blue sky with clouds
+  width: 1024
+  height: 683
+  id: afd86f85-58e0-43f0-ad12-f218a31bbfdc
+  title: Mill Creek Golf Course - Fairway II
+  creator: Jack W. Pearce
+  creator_url: https://www.flickr.com/photos/52021147@N03
+  license: CC BY-SA 2.0
+  license_url: https://creativecommons.org/licenses/by-sa/2.0/
+  source_url: https://www.flickr.com/photos/52021147@N03/8116996254
+photo_attempts: 1
 ---
 
 The cheapest golf destinations in the US for a group trip are generally Myrtle Beach (South Carolina), the Sandhills area around Pinehurst (North Carolina), Alabama's Robert Trent Jones Golf Trail, St. George (Utah) and Mesquite (Nevada), and desert cities like Phoenix or Palm Springs in summer. Orlando can also work in its slow season. These places share the same ingredients: many courses competing for your business, affordable lodging, and package deals built for groups.
