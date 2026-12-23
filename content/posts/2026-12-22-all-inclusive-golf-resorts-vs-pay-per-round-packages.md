@@ -9,8 +9,20 @@ image_queries:
 - golf resort fairway ocean view
 - golfers in golf cart on course
 - golf bag and clubs at resort
-images: []
-photo_attempts: 1
+images:
+- file: images/all-inclusive-golf-resorts-vs-pay-per-round-packages-1.jpg
+  alt: Resort hotel with palm trees on landscaped grounds, framed by flowering azalea
+    bushes under blue sky
+  width: 1024
+  height: 683
+  id: 374a1a46-fa35-4453-a330-2bb7a6d0b9da
+  title: Kawana Hotel & Golf, Japan 1st Golf Resort
+  creator: williamcho
+  creator_url: https://www.flickr.com/photos/84493444@N00
+  license: CC BY-SA 2.0
+  license_url: https://creativecommons.org/licenses/by-sa/2.0/
+  source_url: https://www.flickr.com/photos/84493444@N00/4120766716
+photo_attempts: 2
 ---
 
 In the debate over all inclusive golf resorts vs pay per round packages, the answer comes down to how much golf you'll actually play. All inclusive resorts usually win if you'll play most days and want food, drinks, and golf covered by one price. Pay per round packages usually win if you want a few rounds, a choice of courses, or time away from the resort.
