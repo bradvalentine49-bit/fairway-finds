@@ -11,7 +11,7 @@ image_queries:
 - group of golfers walking on course
 - golf cart on coastal course
 images: []
-photo_attempts: 1
+photo_attempts: 2
 ---
 
 The best golf trips in Europe for mid- and high-handicap amateurs are usually the Algarve in Portugal and the Costa del Sol or Costa Blanca in Spain. These regions have plenty of courses within a short drive and dependable weather for much of the year. Their resort layouts also stay enjoyable when you're not at your best. Scotland and Ireland offer more atmosphere, but they suit golfers who can handle wind, rough and lost balls, and they take more planning.
