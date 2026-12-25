@@ -10,6 +10,7 @@ image_queries:
 - golfer inspecting a golf club
 - golf wedge grooves close up
 images: []
+photo_attempts: 1
 ---
 
 For most high handicappers, used clubs are the better value. In the used golf clubs vs new debate, a set of forgiving game-improvement irons from a few seasons ago will often perform much like this year's model. The gap between generations is usually modest next to the effect of your contact quality and course management.
