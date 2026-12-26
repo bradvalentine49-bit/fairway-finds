@@ -10,6 +10,7 @@ image_queries:
 - cavity-back irons close up
 - beginner golfer on driving range
 images: []
+photo_attempts: 1
 ---
 
 The best budget golf club sets for beginners are complete, game-improvement sets: a driver, fairway wood, hybrid, several irons, a wedge, a putter, and a bag, all built around forgiving, oversized clubheads. You can buy one new in a box from a major brand, or you can assemble a used set of recent game-improvement clubs. Both routes work. The right one depends on your height, how often you'll play, and how comfortable you are inspecting used gear.
