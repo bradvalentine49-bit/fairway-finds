@@ -9,7 +9,19 @@ image_queries:
 - golf shoes on fairway grass
 - golfer walking course
 - measuring foot width with tape measure
-images: []
+images:
+- file: images/best-golf-shoes-for-wide-feet-2.jpg
+  alt: Caddie in white golf shoes bends over to retrieve a ball at the hole on a green
+  width: 1024
+  height: 683
+  id: 60938c86-552f-4063-afff-56a227af4b62
+  title: 'DSC 8668: a man bending over to put a golf ball on the green'
+  creator: PattayaPatrol
+  creator_url: https://www.flickr.com/photos/194424926@N05
+  license: CC BY-SA 2.0
+  license_url: https://creativecommons.org/licenses/by-sa/2.0/
+  source_url: https://www.flickr.com/photos/194424926@N05/54213554775
+photo_attempts: 1
 ---
 
 The best golf shoes for wide feet come in true wide widths (usually marked W, WW, 2E or 4E), not just a longer length. They also have a roomy toe box and a flexible upper. FootJoy and New Balance are sensible places to start, since both have offered width options in golf. Availability changes by model and season, so confirm the width on the product page before you order.
