@@ -10,6 +10,7 @@ image_queries:
 - golfer teeing off fairway
 - golfer watching drive curve right
 images: []
+photo_attempts: 1
 ---
 
 The best driver for high handicappers with a slice is a high-MOI (very forgiving) head with a draw bias, 10.5° or more of loft, and a shaft that matches your swing speed. Draw-biased "Max" or "SFT"-style models from the major brands are the usual starting point. Keep expectations realistic, though. A driver can reduce a slice, but it rarely cures one.
