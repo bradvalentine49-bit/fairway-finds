@@ -10,7 +10,7 @@ image_queries:
 - set of golf irons in bag
 - golfer hitting iron shot from fairway
 images: []
-photo_attempts: 1
+photo_attempts: 2
 ---
 
 The best golf irons for seniors with a slow swing speed are game-improvement irons, or super game-improvement irons if contact is your biggest struggle. Look for lightweight shafts, a flex that matches your speed, and enough loft to get the ball airborne. Replace your 3-, 4-, and sometimes 5-iron with hybrids. No single model is right for everyone, but this combination helps most slow-swinging golfers.
